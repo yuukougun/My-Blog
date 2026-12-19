@@ -1,7 +1,10 @@
-# Portfolio & DevLog Website Requirements
+# Portfolio & DevLog Website
 
-My Blogのwebサイト（まだ開発中）  
-https://gentle-island-056a8c700.6.azurestaticapps.net
+> **このリポジトリはアーカイブ済みです（2026-12）。**
+> ホスティングしていた Azure Static Web Apps は削除したため、公開 URL は使えません。
+> デプロイ用の GitHub Actions ワークフローも削除しました。
+
+Next.js（SSG）＋ Notion API ＋ Zenn Scrap で作った、ポートフォリオ兼技術ブログの試作です。
 
 ## 1. プロジェクト概要
 本プロジェクトは、エンジニア個人のポートフォリオ兼技術ブログ（DevLog）サイトの開発である。  
@@ -19,7 +22,7 @@ AIエージェントは以下の技術スタックを前提にコードを生成
   * Projects: Notion API
   * DevLog: Zenn Scrap (またはマークダウンファイル)
 * **Markdown Parser:** `remark` / `rehype` エコシステム (Zenn風の独自マークアップ拡張を実装するため)
-* **Hosting:** Azure Static Web Apps (デプロイ済み、GitHub ActionsでCI/CD構築済)
+* **Hosting:** Azure Static Web Apps（GitHub ActionsでCI/CD構築。2026-12 に削除）
 
 ## 3. サイト構造とページ要件 (WebPage.png 参照)
 サイトは以下の4つのメインページと、それぞれの詳細ページで構成される。
@@ -116,16 +119,11 @@ NOTION_ALLOW_MOCK=true npm run build
 
 - `NOTION_TOKEN`
 - `NOTION_PROJECTS_DATABASE_ID`
-- `DEVLOG_SOURCE` (`markdown` または `zenn`)
-- `ZENN_FEED_ENDPOINT`（`DEVLOG_SOURCE=zenn` の場合）
+- `DEVLOG_SO### 6) Azure Static Web Apps（過去の構成・削除済み）
 
-```bash
-npm run build
-```
+当時は以下の構成で Azure Static Web Apps にデプロイしていた（リソースとワークフローは 2026-12 に削除済み）。
 
-### 6) Azure Static Web Apps
-
-- ワークフロー: `.github/workflows/azure-static-web-apps-gentle-island-056a8c700.yml`
+- ワークフロー: `.github/workflows/azure-static-web-apps-gentle-island-056a8c700.yml`（削除済み。git 履歴から参照可能）
 - Next.js `output: "export"` で `out/` を生成
 - SWA の `output_location` は `out` を参照
-- 日次再ビルドのために cron スケジュールを設定済み
+- 日次再ビルドのために cron スケジュールを設定していた
